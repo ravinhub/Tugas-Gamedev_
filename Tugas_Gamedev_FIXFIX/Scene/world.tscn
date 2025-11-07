@@ -1,0 +1,105 @@
+[gd_scene load_steps=16 format=3 uid="uid://bl0nbkh7054kx"]
+
+[ext_resource type="Script" uid="uid://dbe5ni1vtwruj" path="res://Script/world.gd" id="1_5v1tr"]
+[ext_resource type="Texture2D" uid="uid://cjmsj4th0jj1d" path="res://Assets/block.png" id="2_0fj1v"]
+[ext_resource type="Texture2D" uid="uid://dwhy3os62gfb6" path="res://Assets/brick.png" id="3_ikia7"]
+[ext_resource type="Texture2D" uid="uid://dsdunknnfqoe0" path="res://Assets/flagpole.png" id="4_7yui6"]
+[ext_resource type="PackedScene" uid="uid://dn5q20owy7t16" path="res://Scene/player.tscn" id="5_c5t2i"]
+[ext_resource type="PackedScene" uid="uid://b71dfsrjth5nc" path="res://Scene/toad.tscn" id="6_e0ngr"]
+[ext_resource type="PackedScene" uid="uid://dotep3e0gt8t1" path="res://Scene/big_toad.tscn" id="7_kn0ld"]
+[ext_resource type="PackedScene" uid="uid://djujjx3k6lex5" path="res://Scene/coin.tscn" id="8_hgpy0"]
+[ext_resource type="PackedScene" uid="uid://cueaylso5krle" path="res://Scene/coin_gui.tscn" id="9_t2t4p"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r5oha"]
+texture = ExtResource("2_0fj1v")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rwpxd"]
+texture = ExtResource("3_ikia7")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dpthi"]
+texture = ExtResource("4_7yui6")
+0:0/size_in_atlas = Vector2i(1, 11)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 71.75, 8.5, 71.875, 9.89949, 90.5097, -8.48528, 91.9239)
+
+[sub_resource type="TileSet" id="TileSet_eetm3"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_r5oha")
+sources/1 = SubResource("TileSetAtlasSource_rwpxd")
+sources/2 = SubResource("TileSetAtlasSource_dpthi")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6e3fw"]
+size = Vector2(1373.5, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t22he"]
+radius = 15.0
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_5v1tr")
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_eetm3")
+format = 2
+layer_0/tile_data = PackedInt32Array(2555904, 1, 0, 2555905, 1, 0, 2555906, 1, 0, 2555907, 1, 0, 2555908, 1, 0, 2555909, 1, 0, 2555915, 1, 0, 2555916, 1, 0, 2555917, 1, 0, 2555918, 1, 0, 2555919, 1, 0, 2555920, 1, 0, 2555921, 1, 0, 2555922, 1, 0, 2555923, 1, 0, 2555924, 1, 0, 2555928, 1, 0, 2555929, 1, 0, 2555930, 1, 0, 2555933, 1, 0, 2555934, 1, 0, 2555935, 1, 0, 2555936, 1, 0, 2555940, 1, 0, 2555941, 1, 0, 2555942, 1, 0, 2555943, 1, 0, 2555944, 1, 0, 2555945, 1, 0, 2555951, 1, 0, 2555952, 1, 0, 2555953, 1, 0, 2555954, 1, 0, 2555955, 1, 0, 2555956, 1, 0, 2555957, 1, 0, 2555958, 1, 0, 2555959, 1, 0, 2555960, 1, 0, 2555961, 1, 0, 2555962, 1, 0, 2555963, 1, 0, 2555964, 1, 0, 2555965, 1, 0, 2555966, 1, 0, 2555967, 1, 0, 2555968, 1, 0, 2555969, 1, 0, 2555970, 1, 0, 2555971, 1, 0, 2555972, 1, 0, 2555973, 1, 0, 2555974, 1, 0, 2555975, 1, 0, 2621440, 1, 0, 2686976, 1, 0, 2621441, 1, 0, 2686977, 1, 0, 2621442, 1, 0, 2686978, 1, 0, 2621443, 1, 0, 2686979, 1, 0, 2621444, 1, 0, 2686980, 1, 0, 2621445, 1, 0, 2686981, 1, 0, 2621451, 1, 0, 2686987, 1, 0, 2621452, 1, 0, 2686988, 1, 0, 2621453, 1, 0, 2686989, 1, 0, 2621454, 1, 0, 2686990, 1, 0, 2621455, 1, 0, 2686991, 1, 0, 2621456, 1, 0, 2686992, 1, 0, 2621457, 1, 0, 2686993, 1, 0, 2621458, 1, 0, 2686994, 1, 0, 2621459, 1, 0, 2686995, 1, 0, 2621460, 1, 0, 2686996, 1, 0, 2621464, 1, 0, 2687000, 1, 0, 2621465, 1, 0, 2687001, 1, 0, 2621466, 1, 0, 2687002, 1, 0, 2621469, 1, 0, 2687005, 1, 0, 2621470, 1, 0, 2687006, 1, 0, 2621471, 1, 0, 2687007, 1, 0, 2621472, 1, 0, 2687008, 1, 0, 2621476, 1, 0, 2687012, 1, 0, 2621477, 1, 0, 2687013, 1, 0, 2621478, 1, 0, 2687014, 1, 0, 2621479, 1, 0, 2687015, 1, 0, 2621480, 1, 0, 2687016, 1, 0, 2621481, 1, 0, 2687017, 1, 0, 2621487, 1, 0, 2687023, 1, 0, 2621488, 1, 0, 2687024, 1, 0, 2621489, 1, 0, 2687025, 1, 0, 2621490, 1, 0, 2687026, 1, 0, 2621491, 1, 0, 2687027, 1, 0, 2621492, 1, 0, 2687028, 1, 0, 2621493, 1, 0, 2687029, 1, 0, 2621494, 1, 0, 2687030, 1, 0, 2621495, 1, 0, 2687031, 1, 0, 2621496, 1, 0, 2687032, 1, 0, 2621497, 1, 0, 2687033, 1, 0, 2621498, 1, 0, 2687034, 1, 0, 2621499, 1, 0, 2687035, 1, 0, 2621500, 1, 0, 2687036, 1, 0, 2621501, 1, 0, 2687037, 1, 0, 2621502, 1, 0, 2687038, 1, 0, 2621503, 1, 0, 2687039, 1, 0, 2621504, 1, 0, 2687040, 1, 0, 2621505, 1, 0, 2687041, 1, 0, 2621506, 1, 0, 2687042, 1, 0, 2621507, 1, 0, 2687043, 1, 0, 2621508, 1, 0, 2687044, 1, 0, 2621509, 1, 0, 2687045, 1, 0, 2621510, 1, 0, 2687046, 1, 0, 2621511, 1, 0, 2687047, 1, 0, 1572935, 0, 0, 1638471, 0, 0, 1704007, 0, 0, 1769543, 0, 0, 1835079, 0, 0, 1900615, 0, 0, 1966151, 0, 0, 2031687, 0, 0, 2097223, 0, 0, 2162759, 0, 0, 2228295, 0, 0, 2293831, 0, 0, 2359367, 0, 0, 2424903, 0, 0, 2490439, 0, 0, 2424847, 0, 0, 2490383, 0, 0, 2424848, 0, 0, 2490384, 0, 0, 2424849, 0, 0, 2490385, 0, 0, 2097176, 0, 0, 2162712, 0, 0, 2228248, 0, 0, 2293784, 0, 0, 2359320, 0, 0, 2424856, 0, 0, 2490392, 0, 0, 2097177, 0, 0, 2162713, 0, 0, 2228249, 0, 0, 2293785, 0, 0, 2359321, 0, 0, 2424857, 0, 0, 2490393, 0, 0, 2097178, 0, 0, 2162714, 0, 0, 2228250, 0, 0, 2293786, 0, 0, 2359322, 0, 0, 2424858, 0, 0, 2490394, 0, 0, 1966116, 0, 0, 2031652, 0, 0, 2097188, 0, 0, 2162724, 0, 0, 2228260, 0, 0, 2293796, 0, 0, 2359332, 0, 0, 2424868, 0, 0, 2490404, 0, 0, 2293801, 0, 0, 2359337, 0, 0, 2424873, 0, 0, 2490409, 0, 0, 2162708, 0, 0, 2162707, 0, 0, 2162706, 0, 0, 2228256, 0, 0, 2228257, 0, 0, 2293769, 0, 0, 2293768, 0, 0, 2293767, 0, 0, 2555910, 1, 0, 2621446, 1, 0, 2686982, 1, 0, 2555931, 1, 0, 2621467, 1, 0, 2687003, 1, 0, 2555932, 1, 0, 2621468, 1, 0, 2687004, 1, 0, 2162756, 2, 0, 2228224, 0, 0, 2293760, 0, 0, 2359296, 0, 0, 2424832, 0, 0, 2490368, 0, 0)
+
+[node name="player" parent="TileMap" instance=ExtResource("5_c5t2i")]
+position = Vector2(43, 624)
+
+[node name="Camera2D" type="Camera2D" parent="TileMap/player"]
+zoom = Vector2(3, 3)
+limit_left = 0
+limit_top = 0
+limit_right = 1150
+limit_bottom = 650
+
+[node name="toad" parent="TileMap" instance=ExtResource("6_e0ngr")]
+position = Vector2(226, 623)
+
+[node name="kodok2" parent="." instance=ExtResource("7_kn0ld")]
+position = Vector2(280, 592)
+
+[node name="kodok1" parent="." instance=ExtResource("7_kn0ld")]
+position = Vector2(151, 558)
+
+[node name="kodok3" parent="." instance=ExtResource("7_kn0ld")]
+position = Vector2(327, 529)
+
+[node name="kodok4" parent="." instance=ExtResource("7_kn0ld")]
+position = Vector2(424, 512)
+
+[node name="coin" parent="." instance=ExtResource("8_hgpy0")]
+position = Vector2(87, 559)
+
+[node name="coin2" parent="." instance=ExtResource("8_hgpy0")]
+position = Vector2(48, 559)
+
+[node name="coin3" parent="." instance=ExtResource("8_hgpy0")]
+position = Vector2(100, 559)
+
+[node name="coin4" parent="." instance=ExtResource("8_hgpy0")]
+position = Vector2(60, 559)
+
+[node name="coin5" parent="." instance=ExtResource("8_hgpy0")]
+position = Vector2(73, 559)
+
+[node name="interact" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interact"]
+position = Vector2(560.75, 670)
+shape = SubResource("RectangleShape2D_6e3fw")
+
+[node name="coin_gui" parent="." instance=ExtResource("9_t2t4p")]
+
+[node name="transition" type="Area2D" parent="."]
+position = Vector2(1114, 598)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transition"]
+position = Vector2(-18, 3)
+shape = SubResource("CircleShape2D_t22he")
+
+[connection signal="body_entered" from="interact" to="." method="_on_interact_body_entered"]
+[connection signal="body_entered" from="transition" to="." method="_on_transition_body_entered"]

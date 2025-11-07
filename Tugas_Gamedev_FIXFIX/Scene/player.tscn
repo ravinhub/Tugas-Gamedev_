@@ -1,0 +1,109 @@
+[gd_scene load_steps=13 format=3 uid="uid://dn5q20owy7t16"]
+
+[ext_resource type="Texture2D" uid="uid://cfnwrxgt0ja2k" path="res://Assets/bazzabogan.png" id="1_bp78a"]
+[ext_resource type="Script" uid="uid://2dj0jnnqf4i1" path="res://Script/player.gd" id="1_giqtn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldb7q"]
+atlas = ExtResource("1_bp78a")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o58n8"]
+atlas = ExtResource("1_bp78a")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08gym"]
+atlas = ExtResource("1_bp78a")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8iw6"]
+atlas = ExtResource("1_bp78a")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okp3a"]
+atlas = ExtResource("1_bp78a")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h73p"]
+atlas = ExtResource("1_bp78a")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v6iqx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldb7q")
+}],
+"loop": true,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o58n8")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08gym")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8iw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okp3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7h73p")
+}],
+"loop": true,
+"name": &"run",
+"speed": 9.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_64786"]
+radius = 9.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7yd5u"]
+size = Vector2(27, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbwid"]
+size = Vector2(30, 5)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_giqtn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_v6iqx")
+animation = &"die"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -16)
+shape = SubResource("CapsuleShape2D_64786")
+
+[node name="hitbox" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(2.5, -17.5)
+shape = SubResource("RectangleShape2D_7yd5u")
+
+[node name="feet" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="feet"]
+position = Vector2(2, -2.5)
+shape = SubResource("RectangleShape2D_wbwid")
+
+[node name="death_timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]

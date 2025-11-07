@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://6qjmhpy85jnm"]
+
+[ext_resource type="Script" uid="uid://d2lht5iahfkk7" path="res://Script/startscreen.gd" id="1_mhiop"]
+
+[node name="start" type="CanvasLayer"]
+script = ExtResource("1_mhiop")
+
+[node name="startbutton" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = -87.0
+offset_right = 58.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Mulai"
+
+[node name="quitbutton" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = 6.0
+offset_right = 58.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Keluar"
+
+[connection signal="pressed" from="startbutton" to="." method="_on_startbutton_pressed"]
+[connection signal="pressed" from="quitbutton" to="." method="_on_quitbutton_pressed"]
